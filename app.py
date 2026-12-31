@@ -46,7 +46,7 @@ def hitung_top3_prediksi(df_fitur):
         hasil_top3.append((nama, persen))
 
     return hasil_top3
-    
+
 def susun_dataframe_16_fitur(area, perimeter, major_axis, minor_axis, convex_area, equiv_diameter, eccentricity, extent, solidity):
     aspect_ratio = major_axis / minor_axis if minor_axis != 0 else 0
     roundness = (4 * np.pi * area) / (perimeter ** 2) if perimeter != 0 else 0
@@ -158,6 +158,9 @@ def proses_gambar_kacang(image_pil, mode_latar="Otomatis", auto_kalibrasi=True, 
         pred_angka = int(model_svc.predict(df_fitur)[0])
         nama_kelas = label_mapping.get(pred_angka, str(pred_angka))
 
+        # Ambil Top-3 kemungkinan beserta persentasenya
+        top3 = hitung_top3_prediksi(df_fitur)
+
         # Gambar kotak hijau (ketebalan otomatis menyesuaikan ukuran font)
         minr, minc, maxr, maxc = kacang.bbox
         tebal_garis = 1 if ukuran_font < 0.45 else 2
@@ -184,7 +187,9 @@ def proses_gambar_kacang(image_pil, mode_latar="Otomatis", auto_kalibrasi=True, 
 
         daftar_hasil.append({
             "No": idx,
-            "Prediksi": nama_kelas,
+            "Prediksi Utama (#1)": f"{top3[0][0]} ({top3[0][1]:.1f}%)",
+            "Kemungkinan #2": f"{top3[1][0]} ({top3[1][1]:.1f}%)",
+            "Kemungkinan #3": f"{top3[2][0]} ({top3[2][1]:.1f}%)",
             "Area (px)": round(area, 1),
             "AspectRatio": round(df_fitur["AspectRation"].iloc[0], 3),
             "df_fitur": df_fitur
