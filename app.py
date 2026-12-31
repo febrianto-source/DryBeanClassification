@@ -188,6 +188,12 @@ with st.sidebar:
         "Filter Noise Minimum (px)",
         min_value=100, max_value=5000, value=800, step=100
     )
+    ukuran_font = st.slider(
+        "Ukuran Teks Label Gambar",
+        min_value=0.25, max_value=1.0, value=0.40, step=0.05,
+        help="Perkecil jika biji kacang berdekatan agar label tidak saling bertumpuk."
+    )
+
     st.divider()
     st.caption(f"Target Kelas ({len(class_names)} jenis):")
     st.caption(", ".join(class_names))
