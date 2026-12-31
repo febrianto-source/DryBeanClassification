@@ -138,17 +138,29 @@ def proses_gambar_kacang(image_pil, mode_latar="Otomatis", auto_kalibrasi=True, 
         pred_angka = int(model_svc.predict(df_fitur)[0])
         nama_kelas = label_mapping.get(pred_angka, str(pred_angka))
 
+        # Gambar kotak hijau (ketebalan otomatis menyesuaikan ukuran font)
         minr, minc, maxr, maxc = kacang.bbox
-        cv2.rectangle(img_hasil, (minc, minr), (maxc, maxr), (0, 255, 0), 2)
+        tebal_garis = 1 if ukuran_font < 0.45 else 2
+        cv2.rectangle(img_hasil, (minc, minr), (maxc, maxr), (0, 255, 0), tebal_garis)
+
+        # Teks label hanya menampilkan nomor urut saja
+        teks_label = f"#{idx}"
+        (tw, th), _ = cv2.getTextSize(teks_label, cv2.FONT_HERSHEY_SIMPLEX, ukuran_font, 1)
+
+        # Latar belakang kotak hitam kecil di balik angka agar tetap jelas
+        y_teks = max(minr - 3, th + 3)
+        cv2.rectangle(img_hasil, (minc, y_teks - th - 2), (minc + tw + 2, y_teks + 2), (0, 0, 0), -1)
         cv2.putText(
             img_hasil,
-            f"#{idx} {nama_kelas}",
-            (minc, max(minr - 8, 15)),
+            teks_label,
+            (minc + 1, y_teks),
             cv2.FONT_HERSHEY_SIMPLEX,
-            0.55,
+            ukuran_font,
             (0, 255, 0),
-            2
+            1,
+            cv2.LINE_AA
         )
+
 
         daftar_hasil.append({
             "No": idx,
