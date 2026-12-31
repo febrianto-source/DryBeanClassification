@@ -190,8 +190,6 @@ def proses_gambar_kacang(image_pil, mode_latar="Otomatis", auto_kalibrasi=True, 
             "Prediksi Utama (#1)": f"{top3[0][0]} ({top3[0][1]:.1f}%)",
             "Kemungkinan #2": f"{top3[1][0]} ({top3[1][1]:.1f}%)",
             "Kemungkinan #3": f"{top3[2][0]} ({top3[2][1]:.1f}%)",
-            "Area (px)": round(area, 1),
-            "AspectRatio": round(df_fitur["AspectRation"].iloc[0], 3),
             "df_fitur": df_fitur
         })
 
