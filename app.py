@@ -27,6 +27,26 @@ label_mapping = paket.get(
 # ============================================================
 # 2. FUNGSI PEMBANTU PERHITUNGAN 16 FITUR GEOMETRIS
 # ============================================================
+def hitung_top3_prediksi(df_fitur):
+    """Mengambil 3 kemungkinan kelas teratas beserta persentasenya."""
+    if hasattr(model_svc, "predict_proba"):
+        probs = model_svc.predict_proba(df_fitur)[0]
+    else:
+        # Gunakan decision_function + Softmax jika SVC tidak memakai probability=True
+        scores = model_svc.decision_function(df_fitur)[0]
+        exp_scores = np.exp(scores - np.max(scores))
+        probs = exp_scores / np.sum(exp_scores)
+
+    # Urutkan dari persentase tertinggi ke terendah
+    top3_idx = np.argsort(probs)[::-1][:3]
+    hasil_top3 = []
+    for idx in top3_idx:
+        nama = label_mapping.get(int(idx), str(idx))
+        persen = probs[idx] * 100
+        hasil_top3.append((nama, persen))
+
+    return hasil_top3
+    
 def susun_dataframe_16_fitur(area, perimeter, major_axis, minor_axis, convex_area, equiv_diameter, eccentricity, extent, solidity):
     aspect_ratio = major_axis / minor_axis if minor_axis != 0 else 0
     roundness = (4 * np.pi * area) / (perimeter ** 2) if perimeter != 0 else 0
