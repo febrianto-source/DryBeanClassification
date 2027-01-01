@@ -78,7 +78,7 @@ def susun_dataframe_16_fitur(area, perimeter, major_axis, minor_axis, convex_are
     compactness = equiv_diameter / major_axis if major_axis != 0 else 0
 
     sf1 = major_axis / area if area != 0 else 0
-    sf2 = minor_axis / area if area != 0 else 0
+    sf2 = area / (major_axis ** 3) if major_axis != 0 else 0
     sf3 = area / ((0.5 * major_axis) ** 2 * np.pi) if major_axis != 0 else 0
     sf4 = area / (np.pi * (0.5 * major_axis) * (0.5 * minor_axis)) if (major_axis * minor_axis) != 0 else 0
 
