@@ -40,6 +40,7 @@ Beberapa algoritma Supervised Learning dibandingkan dalam proyek ini, yaitu:
 - K-Nearest Neighbors (KNN)
 - Random Forest
 - Support Vector Classifier (SVC)
+
 Berdasarkan hasil perbandingan dan optimasi, Support Vector Classifier (SVC) dipilih sebagai model final dengan konfigurasi berikut:
 - Kernel: RBF
 - C: 10
