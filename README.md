@@ -1,13 +1,20 @@
 # DryBeanClassification
 Aplikasi Klasifikasi Jenis Biji Kacang  Berdasarkan Karakteristik Bentuk dan  Ukuran
 
-# Anggota Kelompok:
+# Anggota Kelompok
+
 FEBRIANTO (250210064) 
+
 TEDY SAFORIUS WAYA (220210070) 
+
 MAYSA CHRISTINE MARGARETHA LUMBAN TOBING (220210060) 
+
 MUHAMMAD RIZKY (220210080) 
+
 AYU APRILIA PUTRI (220210020) 
+
 SAMUEL ARDINATA PASARIBU (220210045) 
+
 PASRA OKTA ZILIWU (220210055) 
 
 # Deskripsi Proyek
@@ -65,7 +72,7 @@ Persyaratan
 - Python sesuai lingkungan yang didukung oleh dependensi proyek.
 - Git.
 - Pustaka yang tercantum dalam `requirements.txt`.
-- 
+
 Langkah menjalankan
 1. Clone repository:
    ```bash
@@ -88,6 +95,9 @@ Langkah menjalankan
 # Screenshot Aplikasi
 
 <img width="1600" height="834" alt="image" src="https://github.com/user-attachments/assets/a2a40767-973b-4a53-9e8c-f796bbce3fab" />
+<img width="1598" height="881" alt="image" src="https://github.com/user-attachments/assets/f6c5b3b4-f20d-4645-9f9c-9f553f93a18f" />
+<img width="1591" height="870" alt="image" src="https://github.com/user-attachments/assets/08610fa3-e80d-4cc4-9e2f-58958b1613b8" />
+
 
 # URL Aplikasi
 
