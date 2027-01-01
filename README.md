@@ -45,6 +45,7 @@ Berdasarkan hasil perbandingan dan optimasi, Support Vector Classifier (SVC) dip
 - C: 10
 - Gamma: scale
 - Preprocessing: StandardScaler
+
 Model kemudian disimpan dalam berkas `model_final.joblib` dan digunakan oleh aplikasi untuk melakukan prediksi.
 
 # Versi Pustaka dan Lingkungan
@@ -56,6 +57,7 @@ Dependensi utama:
 - Pandas 2.3.3
 - NumPy 2.3.5
 - Joblib 1.5.3
+
 Daftar dependensi dan versinya dapat dilihat pada berkas `requirements.txt`.
 
 # Struktur Repository
