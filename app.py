@@ -3,6 +3,7 @@ import joblib
 import numpy as np
 import pandas as pd
 import cv2
+import os
 from PIL import Image
 from skimage.measure import regionprops, label
 
@@ -13,16 +14,40 @@ st.set_page_config(page_title="Klasifikasi Jenis Kacang (Dry Bean)", layout="cen
 
 @st.cache_resource
 def load_model():
-    return joblib.load("model_final.joblib")
+    path_model = "model_final.joblib"
 
-paket = load_model()
-model_svc = paket["model"]
-feature_names = paket["feature_names"]
-class_names = paket["class_names"]
-label_mapping = paket.get(
-    "label_mapping",
-    {int(i): str(label) for i, label in enumerate(class_names)}
-)
+    if not os.path.exists(path_model):
+        return None
+
+    return joblib.load(path_model)
+
+
+try:
+    paket = load_model()
+
+    if paket is None:
+        st.error(
+            "File model_final.joblib tidak ditemukan. "
+            "Pastikan file model sudah tersedia di direktori aplikasi."
+        )
+        st.info(
+            "Silakan unggah atau tambahkan file model_final.joblib "
+            "ke repositori aplikasi, kemudian jalankan ulang aplikasi."
+        )
+        st.stop()
+
+    model_svc = paket["model"]
+    feature_names = paket["feature_names"]
+    class_names = paket["class_names"]
+    label_mapping = paket.get(
+        "label_mapping",
+        {int(i): str(label) for i, label in enumerate(class_names)}
+    )
+
+except Exception as e:
+    st.error("Terjadi kesalahan saat memuat model klasifikasi.")
+    st.exception(e)
+    st.stop()
 
 # ============================================================
 # 2. FUNGSI PEMBANTU PERHITUNGAN 16 FITUR GEOMETRIS
