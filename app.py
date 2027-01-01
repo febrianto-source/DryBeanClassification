@@ -307,11 +307,11 @@ with tab_manual:
         with c1:
             in_area = st.number_input("Area (Luas Piksel)", min_value=1000.0, max_value=300000.0, value=44652.0, step=100.0)
             in_major = st.number_input("MajorAxisLength (Sumbu Panjang)", min_value=10.0, max_value=1500.0, value=296.0, step=1.0)
-            in_extent = st.slider("Extent (Rasio Luas terhadap Kotak)", min_value=0.40, max_value=0.95, value=0.75, step=0.01)
+            in_extent = st.number_input("Extent (Rasio Luas thd Kotak)",min_value=0.01, max_value=1.00, value=0.7500, step=0.0001, format="%.4f")
         with c2:
             in_perimeter = st.number_input("Perimeter (Keliling Piksel)", min_value=50.0, max_value=5000.0, value=795.0, step=5.0)
             in_minor = st.number_input("MinorAxisLength (Sumbu Pendek)", min_value=10.0, max_value=1000.0, value=192.0, step=1.0)
-            in_solidity = st.slider("Solidity (Kepadatan Bentuk)", min_value=0.80, max_value=1.00, value=0.987, step=0.001)
+            in_solidity = st.number_input("Solidity (Kepadatan Bentuk)",min_value=0.50, max_value=1.00, value=0.9870, step=0.0001, format="%.4f")
 
         submit_manual = st.form_submit_button("🔍 Prediksi Jenis Kacang", use_container_width=True)
 
