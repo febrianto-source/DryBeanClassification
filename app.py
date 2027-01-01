@@ -223,7 +223,7 @@ def proses_gambar_kacang(image_pil, mode_latar="Otomatis", auto_kalibrasi=True, 
 # ============================================================
 # 4. ANTARMUKA PENGGUNA (STREAMLIT UI)
 # ============================================================
-st.title("🌱 Klasifikasi Kacang Kering (Dry Bean)")
+st.title("🌱 Prediksi Klasifikasi Kacang Kering (Dry Bean)")
 
 if not hasattr(model_svc, "steps"):
     st.warning("⚠️ Model SVC di `model_final.joblib` terdeteksi tanpa `StandardScaler` (`Pipeline`).")
@@ -300,7 +300,7 @@ with tab_gambar:
 
 # --- TAB 2: INPUT FITUR MANUAL (TANPA RUMUS RUMIT) ---
 with tab_manual:
-    st.write("Masukkan **6 ukuran dasar** saja. Sistem akan otomatis menghitung 10 fitur geometris turunannya sebelum memprediksi.")
+    st.write("Masukkan **6 ukuran dasar**, Sistem akan otomatis menghitung 10 fitur geometris turunannya sebelum memprediksi.")
     
     with st.form("form_input_manual"):
         c1, c2 = st.columns(2)
